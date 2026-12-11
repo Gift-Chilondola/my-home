@@ -514,8 +514,8 @@ h3 {
   width: min(340px, 76%);
   position: absolute;
   z-index: 2;
-  right: 11%;
-  bottom: 12%;
+  left: 12px;
+  bottom: 12px;
   padding: 21px 23px 18px;
   background: rgb(255 253 250 / 94%);
   border: 1px solid rgb(255 255 255 / 80%);
@@ -1752,6 +1752,15 @@ h3 {
   .article-art {
     height: 190px;
   }
+
+  .hero-photo {
+    object-position: center 35%;
+  }
+
+  .verse-card {
+    left: 12px;
+    bottom: 12px;
+  }
 }
 
 @media (max-width: 760px) {
@@ -1859,9 +1868,15 @@ h3 {
     min-height: 420px;
   }
 
+  .home-page .hero-photo {
+    animation: none;
+    transform: none;
+    object-position: center 35%;
+  }
+
   .verse-card {
-    right: 7%;
-    bottom: 8%;
+    left: 12px;
+    bottom: 12px;
   }
 
   .section-wrap {
@@ -2065,7 +2080,12 @@ h3 {
 }
 
 .home-page .hero-photo {
-  transition: transform 900ms cubic-bezier(.2, .7, .25, 1);
+  animation: hero-photo-drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes hero-photo-drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.09); }
 }
 
 .home-page .changing-words {
@@ -2078,13 +2098,10 @@ h3 {
   transform: translateY(8px);
 }
 
-.home-page .hero-art:hover .hero-photo {
-  transform: scale(1.025);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .home-page .hero-copy > *,
-  .home-page .hero-art {
+  .home-page .hero-art,
+  .home-page .hero-photo {
     animation: none;
   }
 
